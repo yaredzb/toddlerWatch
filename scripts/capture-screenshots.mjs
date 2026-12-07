@@ -6,9 +6,12 @@
  *   1. npx expo start --web --port 8081
  *   2. node scripts/capture-screenshots.mjs [browserPath]
  *
+ * Set SCREENSHOTS_DIR to choose where the images go. The default is the
+ * documents folder next to this repository, so images never land in the code.
+ *
  * Drives headless Chrome or Edge through the DevTools protocol. Clicks are real
  * input events, because React Native Web ignores scripted element.click().
- * Output: docs/screenshots/*.png (390 x 844 points at 2x unless noted).
+ * Output: ../ToddlerWatch-docs/screenshots/*.png (390 x 844 points at 2x unless noted).
  */
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, writeFileSync, existsSync } from 'node:fs';
@@ -16,7 +19,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const APP = 'http://localhost:8081';
-const OUT = resolve('docs/screenshots');
+const OUT = resolve(process.env.SCREENSHOTS_DIR ?? '../ToddlerWatch-docs/screenshots');
 const PORT = 9333;
 const CANDIDATES = [
   process.argv[2],

@@ -33,9 +33,9 @@ npm test
 
 120 tests in 19 suites: domain logic, the demo backend and scenarios, the simulation protocol, backend and source switch, design components, feature components, and the Live and alert detail screens. Component and screen tests use React Native Testing Library and query by accessible role and name.
 
-## Screenshots and report
+## Report screenshots
 
-`docs/TECHNICAL_REPORT.md` describes stage 1 (GP1) and the work planned for GP2. Its figures are in `docs/screenshots`. To capture them again, start the web server (`npx expo start --web --port 8081`) and run:
+The technical report and its figures are kept outside this repository, in `../ToddlerWatch-docs`. To capture the screenshots again, start the web server (`npx expo start --web --port 8081`) and run:
 
 ```powershell
 node scripts/capture-screenshots.mjs
