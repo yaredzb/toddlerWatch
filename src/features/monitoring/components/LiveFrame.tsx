@@ -13,14 +13,17 @@ type LiveFrameProps = {
   confidence?: number;
   /** Freeze motion for stale or paused feeds. */
   frozen: boolean;
+  /** Frames come from a real camera, so no simulated drift. */
+  realFrames?: boolean;
 };
 
 /**
- * Mock stand-in for the LAN video stream: a still frame with slow camera drift
- * and a tracking box that follows it, so the demo reads as a live feed.
- * Replace the Image with the WebRTC/MJPEG view when the gateway is connected.
+ * The camera picture with detection boxes on top.
+ * Demo: a still frame with slow camera drift so it reads as a live feed.
+ * Gateway: frames from the camera topic, refreshed a few times a second, with no drift.
  */
-export function LiveFrame({ poster, trackingBox, hazardBoxes, confidence, frozen }: LiveFrameProps) {
+export function LiveFrame({ poster, trackingBox, hazardBoxes, confidence, frozen: frozenFeed, realFrames = false }: LiveFrameProps) {
+  const frozen = frozenFeed || realFrames;
   const drift = useRef(new Animated.Value(0)).current;
   const jitter = useRef(new Animated.Value(0)).current;
 
@@ -75,7 +78,14 @@ export function LiveFrame({ poster, trackingBox, hazardBoxes, confidence, frozen
   return (
     <CoverFrame sourceAspect={4 / 3} style={StyleSheet.absoluteFill}>
       <Animated.View style={[StyleSheet.absoluteFill, camera]}>
-        <Image source={poster} style={StyleSheet.absoluteFill} contentFit="cover" accessible={false} />
+        <Image
+          source={poster}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          accessible={false}
+          transition={0}
+          cachePolicy={realFrames ? 'none' : undefined}
+        />
         {hazardBoxes?.map((box) => (
           <DetectionOverlay key={box.label} box={box} labelInside={box.y < 0.15} />
         ))}

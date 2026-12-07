@@ -1,0 +1,36 @@
+# ToddlerWatch gateway settings. Change the names to match your Gazebo world.
+# Model names are the ones listed by:  rostopic echo -n 1 /gazebo/model_states/name
+
+robot_name: JetHexa
+child_name: Mia
+child_age_label: "2 yrs"
+room: Playroom
+
+robot_model: jethexa          # Gazebo model name of the robot
+child_model: toddler          # Gazebo model name of the child
+hazard_models:                # Gazebo models that count as hazards
+  - cleaning_spray
+
+# Camera: a sensor_msgs/CompressedImage topic. The app shows it as the live view
+# and the gateway attaches it to alerts and snapshots.
+camera_topic: /camera/rgb/image_raw/compressed
+camera_resolution: "640x480"
+
+cmd_vel_topic: /cmd_vel       # where manual drive commands go
+linear_speed: 0.15            # m/s for forward, backward and sideways steps
+angular_speed: 0.6            # rad/s for turns
+move_duration: 0.5            # seconds each app move command drives for
+
+view_range: 3.0               # metres: the child counts as "in view" within this distance
+view_fov_deg: 120             # and inside this camera field of view
+searching_seconds: 5          # "searching" this long after losing the child, then "lost"
+hazard_distance: 0.6          # metres between child and hazard that raises an alert
+hazard_cooldown: 60           # seconds before the same hazard alerts again
+status_rate: 1.0              # status messages per second (also the heartbeat)
+
+battery_topic: ""             # optional sensor_msgs/BatteryState topic; empty = simulated
+
+# Optional named areas, used as the location text in the app (world coordinates, metres).
+zones:
+  - { name: "By the shelves", x_min: 1.0, x_max: 3.0, y_min: -1.0, y_max: 1.0 }
+  - { name: "Rug, centre", x_min: -1.0, x_max: 1.0, y_min: -1.0, y_max: 1.0 }

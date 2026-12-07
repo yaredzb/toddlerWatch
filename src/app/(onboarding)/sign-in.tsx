@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Banner, Button, Icon, Text, TextField, useTheme } from '../../design';
-import { appConfig } from '../../config/app';
 import { OnboardingStep } from '../../features/onboarding/components/OnboardingStep';
 import { PhotoPanel } from '../../features/onboarding/components/PhotoPanel';
 import { mockImages } from '../../mocks/fixtures';
@@ -46,11 +45,10 @@ export default function SignInScreen() {
       footer={
         <>
           <Button label="Sign in" loading={signingIn} onPress={onSubmit} />
-          {appConfig.dataSource === 'mock' && (
-            <Text variant="caption" color="subtle" align="center">
-              Demo: any email with a password of 6+ characters.
-            </Text>
-          )}
+          {/* Sign-in stays on the demo service until Supabase Auth is added. */}
+          <Text variant="caption" color="subtle" align="center">
+            Demo: any email with a password of 6+ characters.
+          </Text>
         </>
       }
     >

@@ -1,0 +1,14 @@
+<launch>
+  <!-- Starts rosbridge (WebSocket on port 9090) and the ToddlerWatch gateway.
+       Run it next to your Gazebo launch:  roslaunch toddlerwatch_gateway gateway.launch -->
+  <arg name="port" default="9090" />
+  <arg name="config" default="$(find toddlerwatch_gateway)/config/gateway.yaml" />
+
+  <include file="$(find rosbridge_server)/launch/rosbridge_websocket.launch">
+    <arg name="port" value="$(arg port)" />
+  </include>
+
+  <node pkg="toddlerwatch_gateway" type="gateway_node.py" name="toddlerwatch_gateway" output="screen">
+    <rosparam command="load" file="$(arg config)" />
+  </node>
+</launch>

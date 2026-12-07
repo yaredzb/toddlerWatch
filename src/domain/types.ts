@@ -76,6 +76,8 @@ export type CameraFeed = {
   state: 'live' | 'unavailable';
   /** Address of the LAN video stream; resolved by the gateway. */
   streamUrl?: string;
+  /** Live frames arrive on this topic (simulation or robot over rosbridge). */
+  frameTopic?: string;
   /** Placeholder frame used by mocks and while connecting. */
   poster?: ImageSourcePropType;
   latencyMs?: number;

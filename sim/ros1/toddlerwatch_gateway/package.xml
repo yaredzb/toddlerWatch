@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>toddlerwatch_gateway</name>
+  <version>0.1.0</version>
+  <description>Connects the ToddlerWatch caregiver app to the robot or the Gazebo simulation through rosbridge.</description>
+  <maintainer email="team@example.com">ToddlerWatch team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>rosbridge_server</exec_depend>
+</package>

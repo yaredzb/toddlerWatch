@@ -21,6 +21,14 @@ export interface RobotGateway {
   captureSnapshot(): Promise<CommandResult>;
 }
 
+/**
+ * Live camera frames, when the source provides them (simulation or robot over rosbridge).
+ * Each frame arrives as an image URI the app can show directly.
+ */
+export interface LiveVideo {
+  subscribeFrames(topic: string, listener: (uri: string) => void): Unsubscribe;
+}
+
 /** Caregiver authentication. Production: Supabase Auth. */
 export interface AuthService {
   signIn(email: string, password: string): Promise<CaregiverSession>;
@@ -30,5 +38,6 @@ export interface AuthService {
 export type Services = {
   monitoring: MonitoringSource;
   robot: RobotGateway;
+  video: LiveVideo;
   auth: AuthService;
 };

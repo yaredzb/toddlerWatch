@@ -52,3 +52,6 @@ export const useMonitoring = create<MonitoringStore>((set, get) => ({
 
   reset: () => set({ snapshot: null, error: null, acknowledgements: {}, monitoringRequest: null }),
 }));
+
+// A new source starts from nothing: no carried-over snapshot or pending requests.
+services.source.onBeforeSwitch(() => useMonitoring.getState().reset());

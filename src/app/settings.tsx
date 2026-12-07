@@ -2,7 +2,9 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Avatar, Button, Card, ListGroup, ListRow, Screen, SectionHeader, SegmentedControl, Switch, Text, useTheme } from '../design';
 import { appConfig } from '../config/app';
+import { connectionLabel, sourceLabel } from '../features/dev/dataSourceCopy';
 import { useScenario } from '../features/dev/useScenario';
+import { useDataSource } from '../state/dataSource';
 import { findScenario } from '../mocks/scenarios';
 import { usePreferences } from '../state/preferences';
 import { useSession } from '../state/session';
@@ -17,6 +19,7 @@ export default function SettingsScreen() {
   const withdrawConsent = useSession((s) => s.withdrawConsent);
   const signOut = useSession((s) => s.signOut);
   const scenario = useScenario((s) => s.current);
+  const source = useDataSource();
   const appearance = usePreferences((s) => s.appearance);
   const setAppearance = usePreferences((s) => s.setAppearance);
 
@@ -101,6 +104,12 @@ export default function SettingsScreen() {
         <View>
           <SectionHeader title="Developer" />
           <ListGroup>
+            <ListRow
+              icon="lan-connect"
+              title="Data source"
+              value={source.mode === 'demo' ? 'Demo' : `${sourceLabel(source.active)} · ${connectionLabel(source.mode, source.connection).label}`}
+              onPress={() => router.push('/data-source')}
+            />
             <ListRow icon="flask-outline" title="Demo scenario" value={findScenario(scenario).name} isLast onPress={() => router.push('/dev')} />
           </ListGroup>
         </View>

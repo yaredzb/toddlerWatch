@@ -9,11 +9,11 @@ type ScenarioStore = {
   select: (id: ScenarioId) => void;
 };
 
-/** Development only: switches the mock backend between demo scenarios. */
+/** Development only: switches the demo backend between scenarios. Picking one also switches the app to demo data. */
 export const useScenario = create<ScenarioStore>((set) => ({
-  current: services.mock?.scenarioId ?? defaultScenarioId,
+  current: services.mock.scenarioId ?? defaultScenarioId,
   select(id) {
-    if (!services.mock) return;
+    services.source.setMode('demo');
     useMonitoring.setState({ snapshot: null, acknowledgements: {}, monitoringRequest: null });
     useRobot.getState().resetStop();
     services.mock.setScenario(id);

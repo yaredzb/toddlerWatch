@@ -20,11 +20,12 @@ export function RootNavigator() {
         <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
       </Stack.Protected>
       <Stack.Protected guard={onboarded}>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Home' }} />
         <Stack.Screen name="alert/[id]" options={{ title: 'Alert' }} />
         <Stack.Screen name="settings" options={{ title: 'Settings' }} />
         <Stack.Protected guard={appConfig.devTools}>
           <Stack.Screen name="dev" options={{ title: 'Demo scenarios', presentation: 'modal' }} />
+          <Stack.Screen name="data-source" options={{ title: 'Data source' }} />
         </Stack.Protected>
       </Stack.Protected>
     </Stack>

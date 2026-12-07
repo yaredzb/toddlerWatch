@@ -2,7 +2,7 @@
 
 Caregiver app for the *Autonomous Intelligent Toddler Monitoring and Interactive System* (JetHexa robot + computer vision). Built with Expo SDK 54, Expo Router and TypeScript.
 
-The app currently runs on a **mock backend** with demo scenarios. No robot, camera stream, Supabase project or push notifications are connected yet.
+The app runs on a **demo backend** with built-in scenarios, and can also connect to the **Gazebo simulation** (or later the robot) through rosbridge. Switch in **Settings → Developer → Data source**. Supabase and push notifications are not connected yet.
 
 ## Run
 
@@ -15,6 +15,14 @@ Demo sign-in: any email and a password of 6 or more characters.
 
 Switch demo situations (hazard, tracking lost, connection lost, camera down, paused, low battery, failing commands, empty history, slow start) in **Settings → Developer → Demo scenario**. The Developer section only appears in development builds.
 
+## Simulation
+
+`docs/SIMULATION.md` explains how to connect the app to Gazebo: the ROS 1 gateway node in `sim/ros1/toddlerwatch_gateway`, the message contract, and the Auto, Simulation and Demo modes. To try the app without ROS:
+
+```powershell
+node scripts/fake-gateway.mjs
+```
+
 ## Check
 
 ```powershell
@@ -23,7 +31,7 @@ npm run lint
 npm test
 ```
 
-96 tests in 16 suites: domain logic, the mock backend and scenarios, design components, feature components, and the Live and alert detail screens. Component and screen tests use React Native Testing Library and query by accessible role and name.
+120 tests in 19 suites: domain logic, the demo backend and scenarios, the simulation protocol, backend and source switch, design components, feature components, and the Live and alert detail screens. Component and screen tests use React Native Testing Library and query by accessible role and name.
 
 ## Screenshots and report
 

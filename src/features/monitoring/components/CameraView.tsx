@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Icon, Skeleton, StatusPill, Text, useTheme } from '../../../design';
 import type { MonitoringSnapshot } from '../../../domain/types';
 import { formatAgo } from '../../../utils/time';
+import { useLiveFrame } from '../useLiveFrame';
 import { LiveFrame } from './LiveFrame';
 
 type CameraViewProps = {
@@ -21,6 +22,7 @@ function clock(at: number): string {
 /** Camera frame with live, stale, paused and unavailable states. */
 export function CameraView({ snapshot, stale, now, aspectRatio = 16 / 10, onPress, showDetails = false }: CameraViewProps) {
   const theme = useTheme();
+  const remoteFrame = useLiveFrame(snapshot?.camera.frameTopic);
 
   if (!snapshot) {
     return (
@@ -31,7 +33,9 @@ export function CameraView({ snapshot, stale, now, aspectRatio = 16 / 10, onPres
   }
 
   const { camera, monitoring, tracking } = snapshot;
-  const unavailable = camera.state === 'unavailable' || !snapshot.robot.online || !camera.poster;
+  // Real frames from the gateway when it sends them, otherwise the demo still.
+  const source = remoteFrame ? { uri: remoteFrame } : camera.poster;
+  const unavailable = camera.state === 'unavailable' || !snapshot.robot.online || !source;
   const paused = monitoring === 'paused';
   const live = !unavailable && !stale && !paused;
 
@@ -46,9 +50,10 @@ export function CameraView({ snapshot, stale, now, aspectRatio = 16 / 10, onPres
 
   const frame = (
     <View style={[styles.frame, { aspectRatio, borderRadius: theme.radius.lg, backgroundColor: theme.color.video }]}>
-      {!unavailable && camera.poster && (
+      {!unavailable && source && (
         <LiveFrame
-          poster={camera.poster}
+          poster={source}
+          realFrames={Boolean(remoteFrame)}
           trackingBox={showBox ? camera.trackingBox : undefined}
           hazardBoxes={live ? camera.hazardBoxes : undefined}
           confidence={showDetails ? tracking.confidence : undefined}

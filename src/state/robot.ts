@@ -48,3 +48,5 @@ export const useRobot = create<RobotStore>((set, get) => ({
 
   resetStop: () => set({ stopState: 'idle' }),
 }));
+
+services.source.onBeforeSwitch(() => useRobot.getState().resetStop());
